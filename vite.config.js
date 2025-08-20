@@ -7,5 +7,17 @@ export default defineConfig({
   server: {
     host: true,
     port: 3000
+  },
+  build: {
+    rollupOptions: {
+      onwarn(warning, warn) {
+        // Ignorar advertencias específicas
+        if (warning.code === 'MODULE_LEVEL_DIRECTIVE' || 
+            warning.message.includes('withRouter')) {
+          return
+        }
+        warn(warning)
+      }
+    }
   }
 })

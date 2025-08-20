@@ -1,0 +1,8 @@
+{
+  "appId": "com.octavio.carros",
+  "appName": "jdm-market-app",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  }
+}
