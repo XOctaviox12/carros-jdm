@@ -1,0 +1,39 @@
+.hero-section {
+  padding: 16px;
+  background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+  color: white;
+  text-align: center;
+}
+
+.hero-card {
+  background: rgba(0, 0, 0, 0.7) !important;
+  border-radius: 15px;
+}
+
+.hero-card ion-card-title {
+  color: white;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+.hero-card ion-card-content {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.1rem;
+}
+
+ion-grid {
+  padding: 16px;
+  background: #f8f9fa;
+}
+
+h2 {
+  color: #2c3e50;
+  font-weight: bold;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #4ca1af;
+  padding-bottom: 8px;
+  background: white;
+  padding: 16px;
+  margin: 0;
+  border-radius: 12px 12px 0 0;
+}

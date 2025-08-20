@@ -1,0 +1,97 @@
+.event-card {
+  margin: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.event-card ion-card-header {
+  padding-bottom: 8px;
+  background: white;
+}
+
+.event-card ion-card-title {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.event-card ion-card-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7f8c8d;
+  margin-top: 8px;
+}
+
+.event-card ion-card-content {
+  color: #2c3e50;
+  background: white;
+}
+
+.event-card ion-card-content p {
+  color: #2c3e50;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.event-button {
+  margin-top: 16px;
+  --border-radius: 8px;
+  --background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+  --color: white;
+}
+.event-card {
+  margin: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+.event-card ion-card-header {
+  padding-bottom: 8px;
+  background: white;
+}
+
+.event-card ion-card-title {
+  font-size: 1.4rem;
+  color: #2c3e50;
+  font-weight: bold;
+}
+
+.event-card ion-card-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #7f8c8d;
+  margin-top: 8px;
+}
+
+.event-card ion-card-content {
+  color: #2c3e50;
+  background: white;
+}
+
+.event-card ion-card-content p {
+  color: #2c3e50;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.event-button {
+  margin-top: 16px;
+  --border-radius: 8px;
+  --background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+  --color: white;
+}
+
+.no-events {
+  text-align: center;
+  padding: 40px 20px;
+  color: #7f8c8d;
+}
+
+.no-events h3 {
+  color: #2c3e50;
+  margin-bottom: 16px;
+}

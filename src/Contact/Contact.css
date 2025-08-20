@@ -1,0 +1,90 @@
+.form-container {
+  padding: 16px;
+  background-color: white;
+  border-radius: 12px;
+  margin: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.form-container h2 {
+  color: #2c3e50;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.form-container ion-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  margin-bottom: 20px;
+  --background: transparent;
+}
+
+.form-container ion-label {
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+.form-container ion-input, 
+.form-container ion-textarea {
+  background: #f8f9fa;
+  border-radius: 8px;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  margin-top: 8px;
+  --color: #2c3e50;
+  --placeholder-color: #7f8c8d;
+  --placeholder-opacity: 1;
+}
+
+.form-container ion-input::part(input),
+.form-container ion-textarea::part(textarea) {
+  color: #2c3e50;
+}
+
+.submit-button {
+  margin-top: 24px;
+  --border-radius: 8px;
+  height: 50px;
+  font-weight: bold;
+  --background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+  --color: white;
+}
+
+ion-card {
+  margin: 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: white;
+}
+
+ion-card h2 {
+  color: #2c3e50;
+  margin-bottom: 16px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+/* Asegurar que el texto de la tarjeta de contacto sea visible */
+ion-card-content {
+  color: #2c3e50;
+}
+
+ion-card-content h3 {
+  color: #2c3e50;
+  font-weight: 600;
+}
+
+ion-card-content p {
+  color: #7f8c8d;
+}
+
+/* Estilos para el texto dentro de los inputs */
+.form-container .native-input.sc-ion-input-md,
+.form-container .native-textarea.sc-ion-textarea-md {
+  color: #2c3e50 !important;
+}
