@@ -52,3 +52,44 @@ ion-datetime {
   --background: #f8f9fa;
   --background-rgb: 248, 249, 250;
 }
+/* Contenedor general del formulario */
+.form-container {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Estilo para los items de inputs */
+ion-item {
+  --inner-padding-end: 8px;
+  --padding-start: 8px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  background: #ffffff;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Botón principal */
+.submit-button {
+  margin-top: 20px;
+  --border-radius: 12px;
+  --padding-top: 12px;
+  --padding-bottom: 12px;
+  font-weight: bold;
+}
+
+/* Ajustes específicos para el selector de fecha */
+.datetime-item {
+  --min-height: 380px; /* altura suficiente para que se vea todo el calendario */
+  align-items: flex-start;
+}
+
+.datetime-item ion-datetime {
+  width: 100%;
+  border: 1px solid #dcdcdc;
+  border-radius: 12px;
+  background: #fafafa;
+  padding: 12px;
+  font-size: 16px;
+}

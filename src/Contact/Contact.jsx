@@ -18,7 +18,7 @@ import {
 } from '@ionic/react';
 import { logoWhatsapp, mail, location } from 'ionicons/icons';
 import { useLocalStorage } from '../hooks/useLocalStorage';
-import '../Contact/Contact.css';
+import './Contact.css';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -39,7 +39,7 @@ const Contact = () => {
 
   const handleSubmit = () => {
     if (!formData.name || !formData.email || !formData.message) {
-      alert('Por favor completa los campos obligatorios');
+      setShowToast(true);
       return;
     }
 
@@ -49,8 +49,7 @@ const Contact = () => {
       date: new Date().toISOString()
     };
 
-    const updatedContacts = [...contacts, newContact];
-    setContacts(updatedContacts);
+    setContacts([...contacts, newContact]);
 
     setFormData({
       name: '',
@@ -71,25 +70,26 @@ const Contact = () => {
         </IonToolbar>
       </IonHeader>
       <IonContent>
-        <IonCard>
+        {/* Card con la información */}
+        <IonCard className="contact-card">
           <IonCardContent>
-            <h2>Información de Contacto</h2>
-            <IonItem>
-              <IonIcon icon={logoWhatsapp} slot="start" color="primary" />
+            <h2 className="contact-title">Información de Contacto</h2>
+            <IonItem lines="none">
+              <IonIcon icon={logoWhatsapp} slot="start" color="success" />
               <IonLabel>
                 <h3>WhatsApp</h3>
                 <p>+52 1 55 1234 5678</p>
               </IonLabel>
             </IonItem>
-            <IonItem>
+            <IonItem lines="none">
               <IonIcon icon={mail} slot="start" color="primary" />
               <IonLabel>
                 <h3>Email</h3>
                 <p>contacto@jdmmarket.com</p>
               </IonLabel>
             </IonItem>
-            <IonItem>
-              <IonIcon icon={location} slot="start" color="primary" />
+            <IonItem lines="none">
+              <IonIcon icon={location} slot="start" color="tertiary" />
               <IonLabel>
                 <h3>Dirección</h3>
                 <p>Av. Insurgentes 123, CDMX</p>
@@ -98,14 +98,16 @@ const Contact = () => {
           </IonCardContent>
         </IonCard>
 
+        {/* Formulario */}
         <div className="form-container">
-          <h2>Envíanos un mensaje</h2>
+          <h2 className="form-title">Envíanos un mensaje</h2>
+
           <IonItem>
             <IonLabel position="stacked">Nombre *</IonLabel>
             <IonInput
               value={formData.name}
               placeholder="Tu nombre completo"
-              onIonInput={e => handleInputChange('name', e.detail.value)}
+              onIonChange={e => handleInputChange('name', e.detail.value)}
             />
           </IonItem>
 
@@ -115,7 +117,7 @@ const Contact = () => {
               type="email"
               value={formData.email}
               placeholder="tu.email@ejemplo.com"
-              onIonInput={e => handleInputChange('email', e.detail.value)}
+              onIonChange={e => handleInputChange('email', e.detail.value)}
             />
           </IonItem>
 
@@ -125,7 +127,7 @@ const Contact = () => {
               type="tel"
               value={formData.phone}
               placeholder="55 1234 5678"
-              onIonInput={e => handleInputChange('phone', e.detail.value)}
+              onIonChange={e => handleInputChange('phone', e.detail.value)}
             />
           </IonItem>
 
@@ -135,7 +137,7 @@ const Contact = () => {
               rows={4}
               value={formData.message}
               placeholder="Escribe tu mensaje aquí..."
-              onIonInput={e => handleInputChange('message', e.detail.value)}
+              onIonChange={e => handleInputChange('message', e.detail.value)}
             />
           </IonItem>
 
@@ -149,6 +151,7 @@ const Contact = () => {
           onDidDismiss={() => setShowToast(false)}
           message="Mensaje enviado correctamente"
           duration={2000}
+          color="success"
         />
       </IonContent>
     </IonPage>

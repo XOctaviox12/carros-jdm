@@ -20,13 +20,21 @@ const Cars = () => {
   const [searchText, setSearchText] = useState('');
 
   useEffect(() => {
-    const allCars = getCars();
-    setCars(allCars);
+    // 1️⃣ Cargar carros iniciales (si tienes unos de muestra)
+    const initialCars = getCars();
+
+    // 2️⃣ Leer del localStorage los agregados
+    const savedCars = JSON.parse(localStorage.getItem('jdmCars')) || [];
+
+    // 3️⃣ Combinar los dos arrays
+    setCars([...initialCars, ...savedCars]);
   }, []);
 
   const filteredCars = cars.filter(car => {
-    return car.model.toLowerCase().includes(searchText.toLowerCase()) ||
-           car.brand.toLowerCase().includes(searchText.toLowerCase());
+    return (
+      car.model.toLowerCase().includes(searchText.toLowerCase()) ||
+      car.brand.toLowerCase().includes(searchText.toLowerCase())
+    );
   });
 
   return (

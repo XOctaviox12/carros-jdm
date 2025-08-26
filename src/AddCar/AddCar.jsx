@@ -13,10 +13,12 @@ import {
   IonSelect,
   IonSelectOption,
   IonMenuButton,
-  IonToast
+  IonToast,
+  IonDatetime
 } from '@ionic/react';
 import { useHistory } from 'react-router-dom';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import './AddCar.css';
 
 const AddCar = () => {
@@ -40,6 +42,20 @@ const AddCar = () => {
     });
   };
 
+  const handleImagePick = async () => {
+    try {
+      const image = await Camera.getPhoto({
+        quality: 80,
+        allowEditing: false,
+        resultType: CameraResultType.DataUrl,
+        source: CameraSource.Photos, // abrir galería
+      });
+      handleInputChange('image', image.dataUrl);
+    } catch (error) {
+      console.log('Error seleccionando imagen:', error);
+    }
+  };
+
   const handleSubmit = () => {
     if (!carData.brand || !carData.model || !carData.year || !carData.price) {
       setToastMessage('Por favor completa todos los campos obligatorios');
@@ -59,7 +75,7 @@ const AddCar = () => {
 
     setToastMessage('Carro agregado exitosamente');
     setShowToast(true);
-    
+
     setTimeout(() => {
       history.push('/tabs/cars');
     }, 1500);
@@ -77,8 +93,8 @@ const AddCar = () => {
         <div className="form-container">
           <IonItem>
             <IonLabel position="stacked">Marca *</IonLabel>
-            <IonSelect 
-              value={carData.brand} 
+            <IonSelect
+              value={carData.brand}
               placeholder="Selecciona la marca"
               onIonChange={e => handleInputChange('brand', e.detail.value)}
             >
@@ -96,17 +112,16 @@ const AddCar = () => {
             <IonInput
               value={carData.model}
               placeholder="Ej. Skyline R34"
-              onIonInput={e => handleInputChange('model', e.detail.value)}
+              onIonChange={e => handleInputChange('model', e.detail.value)}
             />
           </IonItem>
 
           <IonItem>
             <IonLabel position="stacked">Año *</IonLabel>
-            <IonInput
-              type="number"
+            <IonDatetime
+              presentation="year"
               value={carData.year}
-              placeholder="Ej. 1999"
-              onIonInput={e => handleInputChange('year', e.detail.value)}
+              onIonChange={e => handleInputChange('year', new Date(e.detail.value).getFullYear().toString())}
             />
           </IonItem>
 
@@ -116,18 +131,22 @@ const AddCar = () => {
               type="number"
               value={carData.price}
               placeholder="Ej. 45000"
-              onIonInput={e => handleInputChange('price', e.detail.value)}
+              onIonChange={e => handleInputChange('price', e.detail.value)}
             />
           </IonItem>
 
           <IonItem>
-            <IonLabel position="stacked">URL de imagen</IonLabel>
-            <IonInput
-              value={carData.image}
-              placeholder="https://ejemplo.com/imagen.jpg"
-              onIonInput={e => handleInputChange('image', e.detail.value)}
-            />
+            <IonLabel position="stacked">Imagen *</IonLabel>
+            <IonButton expand="block" onClick={handleImagePick}>
+              Seleccionar desde galería
+            </IonButton>
           </IonItem>
+
+          {carData.image && (
+            <IonItem>
+              <img src={carData.image} alt="preview" style={{ width: '100%', borderRadius: '8px', marginTop: '10px' }} />
+            </IonItem>
+          )}
 
           <IonItem>
             <IonLabel position="stacked">Descripción</IonLabel>
@@ -135,7 +154,7 @@ const AddCar = () => {
               rows={4}
               value={carData.description}
               placeholder="Describe las características del vehículo..."
-              onIonInput={e => handleInputChange('description', e.detail.value)}
+              onIonChange={e => handleInputChange('description', e.detail.value)}
             />
           </IonItem>
 

@@ -40,11 +40,10 @@ const AddEvent = () => {
 
   const formatDate = (dateString) => {
     const date = new Date(dateString);
-    return date.toISOString().split('T')[0]; // Formato YYYY-MM-DD
+    return date.toISOString().split('T')[0]; // YYYY-MM-DD
   };
 
   const handleSubmit = () => {
-    // Validación básica
     if (!eventData.title || !eventData.date || !eventData.location) {
       setToastMessage('Por favor completa todos los campos obligatorios');
       setShowToast(true);
@@ -57,14 +56,12 @@ const AddEvent = () => {
       date: formatDate(eventData.date)
     };
 
-    // Guardar en localStorage
     const updatedEvents = [...events, newEvent];
     setEvents(updatedEvents);
 
     setToastMessage('Evento agregado exitosamente');
     setShowToast(true);
-    
-    // Redirigir después de un breve tiempo
+
     setTimeout(() => {
       history.push('/tabs/events');
     }, 1500);
@@ -87,26 +84,29 @@ const AddEvent = () => {
             <IonInput
               value={eventData.title}
               placeholder="Ej. Exposición Tokyo Auto Salon"
-              onIonInput={e => handleInputChange('title', e.detail.value)}
+              onIonChange={e => handleInputChange('title', e.detail.value)}
             />
           </IonItem>
 
-          <IonItem>
-            <IonLabel position="stacked">Fecha *</IonLabel>
-            <IonDatetime
-              value={eventData.date}
-              placeholder="Selecciona la fecha"
-              onIonChange={e => handleInputChange('date', e.detail.value)}
-              presentation="date"
-            ></IonDatetime>
-          </IonItem>
+<IonItem className="datetime-item">
+  <IonLabel position="stacked">Fecha *</IonLabel>
+  <IonDatetime
+    value={eventData.date}
+    placeholder="Selecciona la fecha"
+    onIonChange={e => handleInputChange('date', e.detail.value)}
+    presentation="date"
+    showDefaultButtons={true}   // añade botones Confirmar/Cancelar
+    preferWheel={false}         // evita el modo rueda en móviles
+  />
+</IonItem>
+
 
           <IonItem>
             <IonLabel position="stacked">Ubicación *</IonLabel>
             <IonInput
               value={eventData.location}
               placeholder="Ej. Tokyo, Japan"
-              onIonInput={e => handleInputChange('location', e.detail.value)}
+              onIonChange={e => handleInputChange('location', e.detail.value)}
             />
           </IonItem>
 
@@ -116,7 +116,7 @@ const AddEvent = () => {
               rows={4}
               value={eventData.description}
               placeholder="Describe el evento..."
-              onIonInput={e => handleInputChange('description', e.detail.value)}
+              onIonChange={e => handleInputChange('description', e.detail.value)}
             />
           </IonItem>
 
